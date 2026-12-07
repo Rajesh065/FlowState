@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | FlowState</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="admin.html" class="logo"><span class="logo-mark">◆</span><span class="logo-text">FlowState</span></a>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="admin.html" class="nav-item active" data-page="admin">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Admin Dashboard</span>
+        </a>
+        <a href="../index.html" class="nav-item" data-page="dashboard">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>User View</span>
+        </a>
+        <div class="nav-divider"></div>
+        <a href="focus.html" class="nav-item" data-page="focus"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Focus Sessions</span></a>
+        <a href="tasks.html" class="nav-item" data-page="tasks"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Tasks</span></a>
+        <a href="habits.html" class="nav-item" data-page="habits"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg><span>Habits</span></a>
+        <div class="nav-divider"></div>
+        <a href="settings.html" class="nav-item" data-page="settings"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></a>
+        <a href="#" class="nav-item" data-action="signout" onclick="return flowSignOut(event)" style="color:var(--color-danger);">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+          <span>Sign Out</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-mini">
+          <div class="user-avatar" id="userAvatar">A</div>
+          <div class="user-info">
+            <span class="user-name" id="userName">Admin</span>
+            <span class="user-level">Administrator</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+          <h1 class="page-title">Admin Dashboard</h1>
+        </div>
+        <div class="topbar-right">
+          <button class="icon-btn" id="themeToggle"><svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg><svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+          <button class="btn btn-outline btn-sm" data-action="signout" onclick="return flowSignOut(event)">Sign Out</button>
+        </div>
+      </header>
+
+      <div class="content-area">
+        <div class="greeting-row">
+          <div>
+            <h2 class="greeting">Admin Overview</h2>
+            <p class="greeting-sub">Manage users, monitor platform activity, and view system stats.</p>
+          </div>
+          <span class="streak-pill" style="background:color-mix(in srgb,#6366f1 15%,transparent);color:var(--color-primary);">Admin Panel</span>
+        </div>
+
+        <section class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon bg-indigo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <div class="stat-body">
+              <span class="stat-label">Total Users</span>
+              <span class="stat-value" id="statUsers">0</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon bg-emerald"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg></div>
+            <div class="stat-body">
+              <span class="stat-label">Active Users</span>
+              <span class="stat-value" id="statActive">0</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon bg-violet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+            <div class="stat-body">
+              <span class="stat-label">Total Focus Hours</span>
+              <span class="stat-value" id="statFocus">0</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon bg-amber"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div class="stat-body">
+              <span class="stat-label">Admins</span>
+              <span class="stat-value" id="statAdmins">0</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>User Management</h2>
+          </div>
+          <div class="card-body" style="padding:0;">
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Joined</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="usersTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="split-row">
+          <div class="card">
+            <div class="card-header"><h2>Platform Snapshot</h2></div>
+            <div class="card-body">
+              <div class="setting-row"><span>Total tasks logged</span><strong id="snapTasks">0</strong></div>
+              <div class="setting-row"><span>Total habits tracked</span><strong id="snapHabits">0</strong></div>
+              <div class="setting-row"><span>Focus sessions (sample)</span><strong id="snapSessions">0</strong></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h2>Quick Actions</h2></div>
+            <div class="card-body" style="display:flex;flex-direction:column;gap:0.75rem;">
+              <a href="../index.html" class="btn btn-secondary w-full">Open User Dashboard</a>
+              <button class="btn btn-outline w-full" id="exportBtn">Export User List (demo)</button>
+              <button class="btn btn-danger w-full" data-action="signout" onclick="return flowSignOut(event)">Sign Out</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Admin-only guard
+      const session = FlowAuth.requireLogin(true);
+      if (!session) return;
+
+      const stats = FlowData.getAdminStats();
+      FlowUtils.$('#statUsers').textContent = stats.totalUsers;
+      FlowUtils.$('#statActive').textContent = stats.activeUsers;
+      FlowUtils.$('#statFocus').textContent = stats.totalFocusHours + 'h';
+      FlowUtils.$('#statAdmins').textContent = stats.admins;
+      FlowUtils.$('#snapTasks').textContent = stats.tasks;
+      FlowUtils.$('#snapHabits').textContent = stats.habits;
+      FlowUtils.$('#snapSessions').textContent = FlowData.getFocusSessions().length;
+
+      function renderUsers() {
+        const tbody = FlowUtils.$('#usersTableBody');
+        const users = FlowData.getAllUsers();
+        tbody.innerHTML = '';
+        users.forEach(u => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td><strong>${u.name}</strong></td>
+            <td class="text-sm">${u.email}</td>
+            <td><span class="category-badge ${u.role === 'admin' ? 'badge-waste' : 'badge-food'}">${u.role}</span></td>
+            <td class="text-sm">${u.joinDate}</td>
+            <td><span class="category-badge ${u.status === 'active' ? 'badge-food' : 'badge-other'}">${u.status}</span></td>
+            <td>
+              ${u.id !== session.id ? `
+                <button class="btn btn-ghost btn-sm status-btn" data-id="${u.id}" data-status="${u.status === 'active' ? 'inactive' : 'active'}">
+                  ${u.status === 'active' ? 'Deactivate' : 'Activate'}
+                </button>
+              ` : '<span class="text-sm text-muted">You</span>'}
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+        FlowUtils.$$('.status-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            FlowData.updateUserStatus(btn.dataset.id, btn.dataset.status);
+            FlowUtils.showToast('User status updated', 'success');
+            renderUsers();
+            // refresh stats
+            const s = FlowData.getAdminStats();
+            FlowUtils.$('#statActive').textContent = s.activeUsers;
+          });
+        });
+      }
+      renderUsers();
+
+      FlowUtils.$('#exportBtn').addEventListener('click', () => {
+        const users = FlowData.getAllUsers();
+        const csv = 'Name,Email,Role,Joined,Status\n' + users.map(u => `${u.name},${u.email},${u.role},${u.joinDate},${u.status}`).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'flowstate-users.csv';
+        a.click();
+        FlowUtils.showToast('User list exported', 'success');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile | FlowState</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header"><a href="../index.html" class="logo"><span class="logo-mark">◆</span><span class="logo-text">FlowState</span></a></div>
+      <nav class="sidebar-nav">
+        <a href="../index.html" class="nav-item" data-page="dashboard"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span>Dashboard</span></a>
+        <a href="focus.html" class="nav-item" data-page="focus"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Focus Sessions</span></a>
+        <a href="tasks.html" class="nav-item" data-page="tasks"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Tasks</span></a>
+        <a href="habits.html" class="nav-item" data-page="habits"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg><span>Habits</span></a>
+        <a href="energy.html" class="nav-item" data-page="energy"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><span>Energy & Mood</span></a>
+        <a href="insights.html" class="nav-item" data-page="insights"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg><span>Insights</span></a>
+        <a href="journal.html" class="nav-item" data-page="journal"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg><span>Journal</span></a>
+        <div class="nav-divider"></div>
+        <a href="profile.html" class="nav-item active" data-page="profile"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></a>
+        <a href="settings.html" class="nav-item" data-page="settings"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></a>
+      </nav>
+      <div class="sidebar-footer"><div class="user-mini"><div class="user-avatar" id="userAvatar">S</div><div class="user-info"><span class="user-name" id="userName">Sam Rivera</span><span class="user-level">Focus Streak • 12 days</span></div></div></div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+          <h1 class="page-title">Profile</h1>
+        </div>
+        <div class="topbar-right">
+          <button class="icon-btn" id="themeToggle"><svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg><svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+        </div>
+      </header>
+      <div class="content-area">
+        <div class="card">
+          <div class="card-body" style="display:flex;gap:1.5rem;align-items:center;">
+            <div class="user-avatar" style="width:80px;height:80px;font-size:2rem;" id="profileAvatar">S</div>
+            <div>
+              <h2 id="profileName" style="font-size:1.5rem;font-weight:700;">Sam Rivera</h2>
+              <p class="text-muted" id="profileTitle">Focus Streak • 12 days</p>
+              <p class="text-sm text-muted mt-1">Member since <span id="joinDate">2025-09-01</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="stats-grid" style="margin-top:1.5rem;">
+          <div class="stat-card"><div class="stat-body"><span class="stat-label">Current Streak</span><span class="stat-value" id="streak">12</span></div></div>
+          <div class="stat-card"><div class="stat-body"><span class="stat-label">Total Focus</span><span class="stat-value" id="totalFocus">47h</span></div></div>
+          <div class="stat-card"><div class="stat-body"><span class="stat-label">Tasks Done</span><span class="stat-value" id="tasksDone">0</span></div></div>
+          <div class="stat-card"><div class="stat-body"><span class="stat-label">Habits Today</span><span class="stat-value" id="habitsToday">0</span></div></div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const p = FlowData.getProfile();
+      FlowUtils.$('#profileName').textContent = p.name;
+      FlowUtils.$('#profileTitle').textContent = p.title;
+      FlowUtils.$('#joinDate').textContent = p.joinDate;
+      FlowUtils.$('#streak').textContent = p.streak;
+      FlowUtils.$('#totalFocus').textContent = p.totalFocusHours + 'h';
+      FlowUtils.$('#profileAvatar').textContent = p.name.charAt(0);
+      FlowUtils.$('#tasksDone').textContent = FlowData.getTasks().filter(t => t.done).length;
+      FlowUtils.$('#habitsToday').textContent = FlowData.getHabits().filter(h => h.doneToday).length;
+    });
+  </script>
+</body>
+</html>

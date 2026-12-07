@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In | FlowState</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .auth-page {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background: var(--color-bg);
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--color-bg-elevated);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .auth-header {
+      padding: 2rem 2rem 1.25rem;
+      text-align: center;
+    }
+    .auth-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--color-primary);
+      margin-bottom: 0.75rem;
+    }
+    .auth-logo-mark {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: white; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+    .auth-header h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+    .auth-header p {
+      color: var(--color-text-secondary);
+      font-size: 0.9rem;
+    }
+    .auth-body { padding: 0 2rem 2rem; }
+    .auth-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      background: var(--color-bg-muted);
+      padding: 0.25rem;
+      border-radius: var(--radius-md);
+    }
+    .auth-tab {
+      flex: 1;
+      padding: 0.5rem;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      color: var(--color-text-secondary);
+    }
+    .auth-tab.active {
+      background: var(--color-bg-elevated);
+      color: var(--color-text);
+      box-shadow: var(--shadow-sm);
+    }
+    .demo-accounts {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background: var(--color-bg-muted);
+      border-radius: var(--radius-md);
+      font-size: 0.8125rem;
+    }
+    .demo-accounts h4 {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--color-text-muted);
+      margin-bottom: 0.5rem;
+    }
+    .demo-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.35rem 0;
+      gap: 0.5rem;
+    }
+    .demo-row code {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      background: var(--color-bg-elevated);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+    }
+    .demo-btn {
+      font-size: 0.7rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 6px;
+      border: 1px solid var(--color-border);
+      background: var(--color-bg-elevated);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .demo-btn:hover { border-color: var(--color-primary); color: var(--color-primary); }
+    .error-msg {
+      background: #fef2f2;
+      color: #b91c1c;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.8125rem;
+      margin-bottom: 1rem;
+      display: none;
+    }
+    [data-theme="dark"] .error-msg {
+      background: #450a0a;
+      color: #fca5a5;
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="auth-logo">
+          <span class="auth-logo-mark">◆</span>
+          FlowState
+        </div>
+        <h1 id="authTitle">Welcome back</h1>
+        <p id="authSubtitle">Sign in to continue your focus journey</p>
+      </div>
+      <div class="auth-body">
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-mode="signin">Sign In</button>
+          <button class="auth-tab" data-mode="signup">Sign Up</button>
+        </div>
+        <div class="error-msg" id="errorMsg"></div>
+        <form id="authForm">
+          <div class="form-group" id="nameGroup" style="display:none;">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" placeholder="Your name" />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" required placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" required placeholder="••••••••" minlength="4" />
+          </div>
+          <div class="form-group" id="roleGroup" style="display:none;">
+            <label for="role">Account Type</label>
+            <select id="role">
+              <option value="user">User</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary w-full" id="submitBtn" style="margin-top:0.5rem;">Sign In</button>
+        </form>
+        <div class="demo-accounts">
+          <h4>Demo accounts (click to fill)</h4>
+          <div class="demo-row">
+            <span>User: <code>user@flowstate.app</code> / <code>user123</code></span>
+            <button type="button" class="demo-btn" data-email="user@flowstate.app" data-pass="user123">Use</button>
+          </div>
+          <div class="demo-row">
+            <span>Admin: <code>admin@flowstate.app</code> / <code>admin123</code></span>
+            <button type="button" class="demo-btn" data-email="admin@flowstate.app" data-pass="admin123">Use</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/utils.js"></script>
+  <script>
+(function () {
+  var existing = FlowAuth.session();
+  if (existing) {
+    FlowAuth.go(existing.role === 'admin' ? 'admin.html' : 'index.html', existing);
+    return;
+  }
+
+  var mode = 'signin';
+  var form = document.getElementById('authForm');
+  var errorMsg = document.getElementById('errorMsg');
+  var nameGroup = document.getElementById('nameGroup');
+  var roleGroup = document.getElementById('roleGroup');
+  var submitBtn = document.getElementById('submitBtn');
+  var authTitle = document.getElementById('authTitle');
+  var authSubtitle = document.getElementById('authSubtitle');
+
+  document.querySelectorAll('.auth-tab').forEach(function (tab) {
+    tab.onclick = function () {
+      document.querySelectorAll('.auth-tab').forEach(function (x) { x.classList.remove('active'); });
+      tab.classList.add('active');
+      mode = tab.getAttribute('data-mode');
+      errorMsg.style.display = 'none';
+      if (mode === 'signup') {
+        nameGroup.style.display = 'flex';
+        roleGroup.style.display = 'flex';
+        submitBtn.textContent = 'Create Account';
+        authTitle.textContent = 'Create account';
+        authSubtitle.textContent = 'Start building better focus habits';
+      } else {
+        nameGroup.style.display = 'none';
+        roleGroup.style.display = 'none';
+        submitBtn.textContent = 'Sign In';
+        authTitle.textContent = 'Welcome back';
+        authSubtitle.textContent = 'Sign in to continue your focus journey';
+      }
+    };
+  });
+
+  document.querySelectorAll('.demo-btn').forEach(function (btn) {
+    btn.onclick = function () {
+      document.getElementById('email').value = btn.getAttribute('data-email');
+      document.getElementById('password').value = btn.getAttribute('data-pass');
+      mode = 'signin';
+      document.querySelectorAll('.auth-tab').forEach(function (x) {
+        x.classList.toggle('active', x.getAttribute('data-mode') === 'signin');
+      });
+      nameGroup.style.display = 'none';
+      roleGroup.style.display = 'none';
+      submitBtn.textContent = 'Sign In';
+      errorMsg.style.display = 'none';
+    };
+  });
+
+  form.onsubmit = function (e) {
+    e.preventDefault();
+    errorMsg.style.display = 'none';
+    var email = document.getElementById('email').value.trim().toLowerCase();
+    var password = document.getElementById('password').value;
+    var fullName = document.getElementById('fullName').value.trim();
+    var role = document.getElementById('role').value;
+
+    if (mode === 'signin') {
+      var result = FlowData.login(email, password);
+      if (!result.ok) {
+        errorMsg.textContent = result.message;
+        errorMsg.style.display = 'block';
+        return false;
+      }
+      FlowAuth.loginOk(result.user);
+      return false;
+    }
+
+    if (!fullName) {
+      errorMsg.textContent = 'Please enter your name';
+      errorMsg.style.display = 'block';
+      return false;
+    }
+    var result2 = FlowData.signup({ email: email, password: password, name: fullName, role: role });
+    if (!result2.ok) {
+      errorMsg.textContent = result2.message;
+      errorMsg.style.display = 'block';
+      return false;
+    }
+    FlowAuth.loginOk(result2.user);
+    return false;
+  };
+})();
+</script></script>
+</body>
+</html>

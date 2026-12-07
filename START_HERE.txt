@@ -1,0 +1,13 @@
+OPEN THIS APP CORRECTLY
+
+Best (no issues):
+  1. In this folder run:  npx --yes serve -p 3000
+  2. Open: http://localhost:3000/login.html
+
+Or double-click login.html only (not index.html).
+
+Demo login:
+  User  → user@flowstate.app  / user123
+  Admin → admin@flowstate.app / admin123
+
+Sign Out is in the left sidebar (red) and on Admin top bar.
